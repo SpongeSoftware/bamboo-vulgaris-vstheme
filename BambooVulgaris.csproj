@@ -30,6 +30,7 @@
     </None>
     <!-- Compiled by VsixColorCompiler (globs **/*.vstheme) into a registered pkgdef. -->
     <None Include="bamboo-vulgaris.vstheme" />
+    <None Include="bamboo-vulgaris-light.vstheme" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System" />

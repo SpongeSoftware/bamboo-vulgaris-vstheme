@@ -1,16 +1,18 @@
 <div align="center">
   <img src="assets/logo.svg" alt="Bamboo (Vulgaris) logo" width="100"/>
   <h1>Bamboo (Vulgaris)</h1>
-  <p>A dark color theme for Visual Studio, derived from the <a href="https://github.com/ribru17/bamboo.nvim">bamboo.nvim</a> vulgaris palette.</p>
+  <p>Dark and light color themes for Visual Studio, derived from the <a href="https://github.com/ribru17/bamboo.nvim">bamboo.nvim</a> vulgaris and light palettes.</p>
 </div>
 
 ---
 
-Bamboo (Vulgaris) brings the earthy, carefully balanced tones of the bamboo.nvim color scheme to Visual Studio.
+Bamboo (Vulgaris) brings the earthy, carefully balanced tones of the bamboo.nvim color scheme to Visual Studio. The extension ships two themes — the dark **Bamboo (Vulgaris)** and the light **Bamboo (Vulgaris Light)** — both selectable from **Tools → Options → Environment → General → Color theme**.
 
-The theme covers the full surface area of the IDE: editor syntax and semantic tokens, environment chrome, panels and tool windows, the integrated terminal (including all 16 ANSI colors), IntelliSense completion, CodeLens, and the VS 2026 Fluent Design shell tokens.
+Each theme covers the full surface area of the IDE: editor syntax and semantic tokens, environment chrome, panels and tool windows, the integrated terminal (including all 16 ANSI colors), IntelliSense completion, CodeLens, and the VS 2026 Fluent Design shell tokens.
 
 ## Color Palette
+
+### Bamboo (Vulgaris) — dark
 
 | Role | Token | Hex |
 |---|---|---|
@@ -31,30 +33,51 @@ The theme covers the full surface area of the IDE: editor syntax and semantic to
 | Namespaces | `light_blue` | `#96c7ef` |
 | Type parameters | `bright_purple` | `#df73ff` |
 
+### Bamboo (Vulgaris Light)
+
+| Role | Token | Hex |
+|---|---|---|
+| Background | `bg0` | `#fafae0` |
+| Panel background | `bg1` | `#eaead0` |
+| Borders / inactive | `bg2` | `#e4e4cc` |
+| Selection | `bg3` | `#dadac2` |
+| Deep background | `bg_d` | `#c7c7af` |
+| Foreground | `fg` | `#3a4238` |
+| Comments | `grey` | `#a1a7a0` |
+| Keywords | `purple` | `#8a4adf` |
+| Strings | `green` | `#27850b` |
+| Types / Classes / Structs | `yellow` | `#a77b00` |
+| Functions / Methods | `blue` | `#1745d5` |
+| Properties / Events | `cyan` | `#188a9e` |
+| Variables / Errors | `red` | `#c72a3c` |
+| Constants / Numbers | `orange` | `#df5926` |
+| Namespaces | `light_blue` | `#177fff` |
+| Type parameters | `bright_purple` | `#c810d0` |
+
 ## Installation
 
 ### Via Visual Studio Marketplace (recommended)
 
-Open **Extensions → Manage Extensions** in Visual Studio, search for **Bamboo (Vulgaris)**, and click **Download**.
+Open **Extensions → Manage Extensions** in Visual Studio, search for **Bamboo (Vulgaris)**, and click **Download**. After installing, go to **Tools → Options → Environment → General → Color theme** and pick either **Bamboo (Vulgaris)** or **Bamboo (Vulgaris Light)**.
 
 ### Manual installation (from a built VSIX)
 
 1. Download the `.vsix` — either from the [Releases](https://github.com/SpongeSoftware/bamboo-vulgaris-vstheme/releases) or by building it (see below).
 2. Double-click the `.vsix` to install, or use **Extensions → Manage Extensions → Install from VSIX**.
 3. Restart Visual Studio.
-4. Go to **Tools → Options → Environment → General** and pick **Bamboo (Vulgaris)** from the **Color theme** dropdown.
+4. Go to **Tools → Options → Environment → General** and pick **Bamboo (Vulgaris)** or **Bamboo (Vulgaris Light)** from the **Color theme** dropdown.
 
 > The loose `bamboo-vulgaris.vstheme` file cannot be installed on its own — Visual Studio reads colors from a *compiled* pkgdef that is produced when the `.vstheme` is built into a VSIX. Always install the `.vsix`.
 
 ## Development & testing
 
-Edit colors by changing the palette mapping in [`tools/recolor.py`](tools/recolor.py), then regenerate the theme:
+Edit colors by changing the palette mapping in [`tools/recolor.py`](tools/recolor.py), then regenerate both themes:
 
 ```bash
-python3 tools/recolor.py      # rewrites bamboo-vulgaris.vstheme
+python3 tools/recolor.py      # rewrites bamboo-vulgaris.vstheme and bamboo-vulgaris-light.vstheme
 ```
 
-The build compiles `bamboo-vulgaris.vstheme` into a registered pkgdef using
+The build compiles each `.vstheme` file into a registered pkgdef using
 `Microsoft.VisualStudio.VsixColorCompiler`. **Always test a freshly built VSIX before publishing a new version** — there are two ways to get one:
 
 ### Option A — build in GitHub Actions (no Windows needed)
